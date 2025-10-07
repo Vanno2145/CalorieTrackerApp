@@ -1,0 +1,42 @@
+﻿@model IEnumerable<CalorieTrackerApp.Models.Dish>
+
+@{
+    ViewData["Title"] = "Готовые Блюда";
+}
+
+<h1>Калорийность Готовых Блюд</h1>
+
+<p>
+    <a asp-action="Create">Добавить новое блюдо</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Название Блюда</th>
+            <th>Общее количество калорий</th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.TotalCalories)</td>
+
+                <td>@Html.DisplayFor(modelItem => item.Description)</td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Изменить</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

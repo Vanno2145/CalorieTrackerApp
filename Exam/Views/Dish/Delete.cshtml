@@ -1,0 +1,39 @@
+﻿@model CalorieTrackerApp.Models.Dish
+
+@{
+    ViewData["Title"] = "Удаление Блюда";
+}
+
+<h1>Удаление</h1>
+
+<h3>Вы уверены, что хотите удалить блюдо "@Html.DisplayFor(model => model.Name)"?</h3>
+<div>
+    <h4>Подтверждение</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TotalCalories)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TotalCalories)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Удалить" class="btn btn-danger" /> |
+        <a asp-action="Index">Отмена и вернуться к списку</a>
+    </form>
+</div>
