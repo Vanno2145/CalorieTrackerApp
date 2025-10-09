@@ -71,7 +71,6 @@ namespace CalorieTrackerApp.Controllers
                     return NotFound();
                 }
 
-                // Находим продукт по ID
                 var product = await _context.Products.FirstOrDefaultAsync(m => m.Id == id);
 
                 if (product == null)
@@ -79,12 +78,10 @@ namespace CalorieTrackerApp.Controllers
                     return NotFound();
                 }
 
-                // Отображаем представление Delete.cshtml, передавая в него данные продукта
                 return View(product);
             }
 
-            // 6. Удаление: POST-действие для фактического удаления (Уже было в вашем коде)
-            [HttpPost, ActionName("Delete")] // ActionName("Delete") связывает этот метод с URL /Product/Delete
+            [HttpPost, ActionName("Delete")] 
             [ValidateAntiForgeryToken]
             public async Task<IActionResult> DeleteConfirmed(int id)
             {
@@ -94,7 +91,7 @@ namespace CalorieTrackerApp.Controllers
                     _context.Products.Remove(product);
                     await _context.SaveChangesAsync();
                 }
-                return RedirectToAction(nameof(Index)); // Возврат к списку
+                return RedirectToAction(nameof(Index)); 
             }
 
         }

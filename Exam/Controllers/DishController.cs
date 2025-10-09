@@ -39,12 +39,6 @@ namespace CalorieTrackerApp.Controllers
             }
             return View(dish);
         }
-
-        // Фрагмент из Controllers/DishController.cs
-        // ... (после действия Index и Create)
-
-        // 5. Изменение: GET-действие (показ формы)
-        // URL: /Dish/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -62,7 +56,6 @@ namespace CalorieTrackerApp.Controllers
             return View(dish);
         }
 
-        // 5. Изменение: POST-действие (сохранение изменений)
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Name,TotalCalories,Description")] Dish dish)

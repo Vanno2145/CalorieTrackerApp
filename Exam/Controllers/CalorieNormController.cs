@@ -14,14 +14,12 @@ namespace CalorieTrackerApp.Controllers
             return View(new CalorieCalculationViewModel());
         }
 
-        // 2. POST: Обработка данных и расчет
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Index(CalorieCalculationViewModel model) // ⭐ Используем Index вместо Calculate
+        public IActionResult Index(CalorieCalculationViewModel model) 
         {
             if (ModelState.IsValid)
             {
-                // Вызываем сервис для расчета (предполагаем, что сервис CalorieCalculatorService работает)
                 int dailyNorm = _calculatorService.CalculateDailyNorm(
                     model.Weight,
                     model.Height,
@@ -30,12 +28,10 @@ namespace CalorieTrackerApp.Controllers
                     model.Goal
                 );
 
-                // Передаем результат в ViewData
                 ViewData["DailyNorm"] = dailyNorm;
                 ViewData["Goal"] = model.Goal.ToString();
             }
 
-            // ⭐ Всегда возвращаем представление Index с текущей моделью (моделью вводится в View)
             return View(model);
         }
     }

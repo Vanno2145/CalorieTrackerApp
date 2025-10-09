@@ -7,7 +7,7 @@
 <h1>Список Продуктов</h1>
 
 <p>
-    <a asp-action="Create">Добавить новый продукт (п. 4)</a>
+    <a asp-action="Create">Добавить новый продукт</a>
 </p>
 
 <table class="table">
@@ -25,8 +25,8 @@
                 <td>@Html.DisplayFor(modelItem => item.Name)</td>
                 <td>@Html.DisplayFor(modelItem => item.CaloriesPer100g)</td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id">Изменить (п. 5)</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Id">Удалить (п. 6)</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Изменить</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
                 </td>
             </tr>
         }
